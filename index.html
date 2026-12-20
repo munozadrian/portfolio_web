@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Adrián Muñoz · Portafolio</title>
+<title>Adrián Muñoz · Diseño y desarrollo web</title>
+<meta name="description" content="Adrián Muñoz: hago webs para negocios en Barcelona. Webs reales, demos en vivo y formación en IA y análisis de datos.">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -11,136 +12,158 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one narrow left-aligned column floating on a slow starfield. Quiet type, every project opens to its live preview and code. */
+/* Layout: one column on a slow starfield. Hero says what I do, then three clear chapters: trabajos → qué hago → contacto. */
 :root{
   color-scheme:dark;
-  --bg:#000000; --panel:#0B0B0D; --line:#1F1F23; --fg:#F2F2F2; --muted:#A8A8A8; --faint:#5E5E66; --accent:#9FB4FF;
-  --k:#9FB4FF; --s:#E8C88F; --c:#5E5E66;
+  --bg:#000000; --panel:#0B0B0D; --line:#1F1F23; --fg:#F2F2F2; --muted:#A8A8A8; --faint:#5E5E66; --accent:#9FB4FF; --green:#7EE0A6;
   --f-sans:"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono:"Geist Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
 html,body{background:var(--bg)}
-body{color:var(--fg);font:16px/1.65 var(--f-sans);-webkit-font-smoothing:antialiased}
+body{margin:0;color:var(--fg);font:16px/1.65 var(--f-sans);-webkit-font-smoothing:antialiased}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));padding-block:22vh 64px}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(44px,9vw,64px);font-weight:500;letter-spacing:-.035em;line-height:1.05}
+main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));padding-block:0 64px}
+h1,h2,h3,h4,p{margin:0}
 a{color:var(--fg);text-decoration:none}
 a:hover{color:var(--accent)}
 :focus-visible{outline:1px solid var(--accent);outline-offset:4px;border-radius:2px}
-.mono{font-family:var(--f-mono)}
-.lede{color:var(--muted);margin-top:18px;max-width:44ch}
-.rule{width:32px;height:1px;background:var(--faint);margin:26px 0}
-.links{display:flex;gap:10px;align-items:center;font:14px var(--f-mono)}
-.links span{color:var(--faint)}
-.domain{font:12px var(--f-mono);color:var(--faint);margin-top:22px}
-.status{display:inline-flex;align-items:center;gap:8px;font:12px var(--f-mono);color:var(--muted);margin-bottom:22px}
-header{text-align:center}
-.role{font:13px var(--f-mono);color:var(--accent);letter-spacing:.04em;margin-top:12px}
-header .lede{margin-left:auto;margin-right:auto}
-header .rule{margin-left:auto;margin-right:auto}
-header .links{justify-content:center}
-/* typewriter: the invisible ghost copy reserves the final size so nothing jumps while typing */
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.tw{display:grid}
-.tw > span{grid-area:1/1}
-.tw-ghost{visibility:hidden}
-.role{min-height:1.65em}
+
+/* top bar: appears once you scroll past the hero, so you always know where you are */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(24px,calc((100vw - 1080px)/2 + 24px));background:rgba(0,0,0,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .3s ease}
+.topbar.show{transform:none}
+.topbar .name{font-weight:500;letter-spacing:-.01em}
+.topbar nav{display:flex;gap:22px;font:13px var(--f-mono)}
+.topbar nav a{color:var(--muted)}
+.topbar nav a:hover,.topbar nav a.on{color:var(--fg)}
+.topbar .btn{padding:7px 14px;font-size:13px}
+@media (max-width:640px){.topbar nav{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 15px var(--f-sans);border-radius:999px;padding:12px 22px;transition:all .25s;white-space:nowrap}
+.btn span{transition:transform .2s}
+.btn-main{background:var(--fg);color:#000}
+.btn-main:hover{color:#000;background:#fff;box-shadow:0 0 28px rgba(159,180,255,.35)}
+.btn-main:hover span{transform:translateY(2px)}
+.btn-ghost{border:1px solid #34343B;color:var(--fg)}
+.btn-ghost:hover{color:var(--fg);border-color:var(--accent);background:rgba(159,180,255,.08)}
+.btn-ghost:hover span{transform:translateX(3px)}
+
+/* hero */
+header{position:relative;min-height:84vh;min-height:84svh;padding-bottom:60px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:72px}
+.status{display:inline-flex;align-items:center;gap:8px;font:12px var(--f-mono);color:var(--muted);margin-bottom:22px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(11,11,13,.6)}
+.status i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+h1{font-size:clamp(44px,9vw,72px);font-weight:500;letter-spacing:-.035em;line-height:1.05}
+.hook{margin-top:22px;font-size:clamp(22px,3.4vw,32px);font-weight:500;letter-spacing:-.025em;line-height:1.25;color:var(--fg)}
+.flip{white-space:nowrap}
+.flip-word{background:linear-gradient(90deg,var(--accent),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.flip-word i{display:inline-block;font-style:normal;background:inherit;-webkit-background-clip:text;background-clip:text;opacity:0;transform:translateY(.45em);filter:blur(6px);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.7,.2,1),filter .45s ease;transition-delay:calc(var(--i) * 35ms)}
+.flip-word.in i{opacity:1;transform:none;filter:none}
+.flip-word.out i{opacity:0;transform:translateY(-.45em);filter:blur(6px)}
+@media (max-width:420px){.hook{font-size:21px}}
+.role{font:13px var(--f-mono);color:var(--muted);letter-spacing:.08em;margin-top:14px;text-transform:uppercase}
+.role i{font-style:normal;color:var(--accent);margin:0 6px}
+@media (max-width:480px){.role{font-size:10.5px;letter-spacing:.03em}.role i{margin:0 3px}}
 .caret{display:inline-block;width:0;color:var(--accent);font-weight:400;animation:blink 1s steps(1) infinite}
 .caret::after{content:"|";margin-left:1px}
 .caret.typing{animation:none}
 .caret[hidden]{display:none}
 @keyframes blink{50%{opacity:0}}
-.status i{width:6px;height:6px;border-radius:50%;background:#7EE0A6;box-shadow:0 0 10px #7EE0A6}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.facts{display:flex;gap:10px 22px;justify-content:center;flex-wrap:wrap;margin-top:30px;font:12px var(--f-mono);color:var(--faint)}
+.facts b{color:var(--muted);font-weight:400}
+.scroll-hint{position:absolute;bottom:18px;left:0;right:0;font:11px var(--f-mono);color:var(--faint);letter-spacing:.08em;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
 
-section{margin-top:120px}
-.label{font:12px var(--f-mono);color:var(--faint);letter-spacing:.04em;margin-bottom:22px}
+/* section heads: number + real title + one line saying what's here */
+section{margin-top:140px}
+section:first-of-type{margin-top:40px}
+.sec-head{margin-bottom:34px;max-width:620px}
+.kicker{font:12px var(--f-mono);color:var(--accent);letter-spacing:.06em}
+.kicker span{color:var(--faint)}
+.sec-head h2{font-size:clamp(28px,4vw,38px);font-weight:500;letter-spacing:-.025em;line-height:1.15;margin-top:10px}
+.sec-head p{color:var(--muted);margin-top:10px}
 
 /* project cards */
-.label{display:flex;justify-content:space-between;gap:12px}
-.label .count{color:var(--faint)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;color:var(--fg);transition:border-color .25s,transform .25s,box-shadow .25s}
 .card:hover{color:var(--fg);border-color:#34343B;transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(0,0,0,.9),0 0 0 1px rgba(159,180,255,.06)}
 .card:focus-visible{outline-offset:3px;border-radius:14px}
-.shot{position:relative;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:#111114}
-.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.card:hover .shot img{transform:scale(1.03)}
-.shot::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);pointer-events:none}
-.card-body{display:flex;flex-direction:column;gap:10px;padding:18px 20px 20px;flex:1}
-.card-top{display:flex;align-items:center;gap:10px}
-.card h3{font-size:18px;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.card-body{display:flex;align-items:center;gap:16px;padding:20px 22px;flex:1}
+.card-main{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.card-side{display:flex;flex-direction:column;align-items:flex-end;gap:12px;flex-shrink:0}
+.kind{font:11px var(--f-mono);color:var(--faint);letter-spacing:.04em}
+.card h3{font-size:19px;font-weight:500;letter-spacing:-.01em}
 .card:hover h3{color:var(--accent)}
-.pill{font:11px var(--f-mono);color:#7EE0A6;border:1px solid #2A4A38;border-radius:999px;padding:2px 8px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.pill::before{content:"";width:5px;height:5px;border-radius:50%;background:#7EE0A6;box-shadow:0 0 8px #7EE0A6}
-.kind{margin-left:auto;font:12px var(--f-mono);color:var(--faint)}
+.pill{font:11px var(--f-mono);color:var(--green);border:1px solid #2A4A38;border-radius:999px;padding:3px 9px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.pill::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
 .card p{color:var(--muted);font-size:15px;line-height:1.55}
-.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:6px}
 .tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .tags li{font:11px var(--f-mono);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
-.visit{font:12px var(--f-mono);color:var(--faint);white-space:nowrap}
+.visit{font:12px var(--f-mono);color:var(--fg);white-space:nowrap}
 .visit span{display:inline-block;transition:transform .25s}
-.card:hover .visit{color:var(--fg)}
+.card:hover .visit{color:var(--accent)}
 .card:hover .visit span{transform:translate(2px,-2px)}
-@media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:720px){.grid{grid-template-columns:1fr}}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.grid{grid-template-columns:1fr}}
 
-/* accordion rows */
-.project{border-top:1px solid var(--line)}
-.project:last-child{border-bottom:1px solid var(--line)}
-.row{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;gap:4px 16px;width:100%;padding:20px 0;cursor:pointer}
-.row h3{font-size:18px;font-weight:500;letter-spacing:-.01em}
-.row p{grid-column:1/-1;color:var(--muted);font-size:15px}
-.row .meta{font:12px var(--f-mono);color:var(--faint);align-self:center}
-.row:hover h3{color:var(--accent)}
-.row .plus{display:inline-block;transition:transform .25s}
-.project.open .plus{transform:rotate(45deg)}
-.live .row h3::after{content:"en línea";font:11px var(--f-mono);color:#7EE0A6;border:1px solid #2A4A38;border-radius:999px;padding:2px 8px;margin-left:12px;vertical-align:3px}
-.live .row .arrow{display:inline-block;transition:transform .25s}
-.live .row:hover .arrow{transform:translate(2px,-2px)}
-.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
-.project.open .body{grid-template-rows:1fr}
-.body > div{overflow:hidden;min-width:0}
-.panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden;margin-bottom:22px}
-.tabs{display:flex;gap:18px;padding:10px 14px;border-bottom:1px solid var(--line);font:12px var(--f-mono)}
-.tabs button{all:unset;cursor:pointer;color:var(--faint)}
-.tabs button[aria-selected="true"]{color:var(--fg)}
-.tabs .tags{margin-left:auto;color:var(--faint)}
-.stage{height:280px;display:grid;place-items:center;padding:20px}
-pre{margin:0;height:280px;overflow:auto;padding:16px 18px;font:12.5px/1.7 var(--f-mono);color:#D6D6DA}
-.k{color:var(--k)}.s{color:var(--s)}.c{color:var(--c)}
-.example{font:11px var(--f-mono);color:var(--faint);padding:0 14px 12px}
+/* what I do: three short columns instead of two overlapping lists */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.skill{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:24px;overflow:hidden;transition:border-color .25s,transform .25s}
+.skill::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.5}
+.skill:hover{border-color:#34343B;transform:translateY(-2px)}
+.skill-id{font:12px var(--f-mono);color:var(--faint);letter-spacing:.04em}
+.skill-id span{color:var(--accent)}
+.skill h3{font-size:22px;font-weight:500;letter-spacing:-.02em;margin-top:12px}
+.skill > p:not(.skill-id){color:var(--muted);font-size:15px;margin-top:4px}
+.chipset{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chipset li{font:12.5px var(--f-mono);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:rgba(255,255,255,.02)}
+.chipset li.hot{border-color:rgba(159,180,255,.45);background:rgba(159,180,255,.1);color:#DDE4FF}
+@media (max-width:760px){.skills{grid-template-columns:1fr}}
 
-/* skills panel */
-.skills{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:22px 24px}
-.skills h4{margin:0 0 12px;font:500 12px var(--f-mono);color:var(--fg);letter-spacing:.04em}
-.skills h4 span{color:var(--faint);font-weight:400}
-.skills ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px;color:var(--muted)}
-.skills li::before{content:"→ ";color:var(--accent);font-family:var(--f-mono)}
-@media (max-width:560px){.skills{grid-template-columns:1fr;gap:22px}}
+/* education strip */
+.edu{margin-top:20px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:26px 28px;background:radial-gradient(120% 140% at 0% 0%,#151B33 0%,var(--panel) 55%)}
+.edu-kicker{font:11px var(--f-mono);color:var(--green);letter-spacing:.08em;text-transform:uppercase}
+.edu h3{margin-top:8px;font:500 clamp(22px,2.8vw,28px)/1.15 var(--f-sans);letter-spacing:-.02em;background:linear-gradient(90deg,#F2F2F2,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.edu-school{margin-top:8px;font:13px var(--f-mono);color:var(--fg)}
+.edu-school span{color:var(--faint)}
+.edu-pitch{margin-top:12px;color:var(--muted);font-size:15px;max-width:48ch}
+.edu-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.edu-tags li{font:12px var(--f-mono);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:rgba(0,0,0,.3)}
+@media (max-width:700px){.edu{grid-template-columns:1fr;padding:22px}.edu-tags{justify-content:flex-start}}
 
-/* mini previews */
-/* education panel */
-.edu{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;padding:28px;background:radial-gradient(120% 140% at 0% 0%,#151B33 0%,var(--panel) 55%)}
-.edu-kicker{font:11px var(--f-mono);color:#7EE0A6;letter-spacing:.08em;text-transform:uppercase}
-.edu h4{margin:10px 0 0;font:500 clamp(24px,3.2vw,32px)/1.12 var(--f-sans);letter-spacing:-.02em;background:linear-gradient(90deg,#F2F2F2,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
-.edu-school{margin-top:10px;font:13px var(--f-mono);color:var(--fg)}
-.edu-pitch{margin-top:16px;color:var(--muted);font-size:15px;max-width:46ch}
-.edu-side{display:flex;flex-direction:column;justify-content:space-between;gap:22px}
-.edu-grad{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:rgba(159,180,255,.04)}
+.edu-grad{border:1px solid var(--line);border-radius:12px;padding:16px 22px;background:rgba(159,180,255,.04);text-align:right}
 .edu-grad span{font:11px var(--f-mono);color:var(--faint);letter-spacing:.04em}
-.edu-grad b{display:block;font:500 48px/1 var(--f-sans);letter-spacing:-.04em;margin-top:8px;color:var(--fg)}
-.edu-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.edu-tags li{font:12px var(--f-mono);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
-@media (max-width:560px){.edu{grid-template-columns:1fr;padding:22px}}
-/* booking */
-.book .row h3::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#7EE0A6;margin-left:12px;vertical-align:4px;animation:ping 1.8s ease-out infinite}
+.edu-grad b{display:block;font:500 52px/1 var(--f-sans);letter-spacing:-.04em;margin-top:8px}
+@media (max-width:700px){.edu-grad{text-align:left}}
+
+/* contact: one ending, email first, booking as the optional extra */
+.contact-box{border:1px solid var(--line);border-radius:16px;background:radial-gradient(120% 120% at 100% 0%,#14241C 0%,var(--panel) 50%);overflow:hidden}
+.contact-main{padding:30px 28px;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:end}
+.contact-main p{color:var(--muted);max-width:46ch}
+.mail{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px;font:15px var(--f-mono)}
+.mail a{color:var(--fg);word-break:break-all}
+.mail button{all:unset;cursor:pointer;font:12px var(--f-mono);color:var(--faint);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.mail button:hover{color:var(--fg);border-color:var(--faint)}
+@media (max-width:700px){.contact-main{grid-template-columns:1fr}}
+
+.book{border-top:1px solid var(--line)}
+.row{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:18px 28px;cursor:pointer;font-weight:500}
+.row:hover{color:var(--accent)}
+.row .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:ping 1.8s ease-out infinite}
+.row .meta{margin-left:auto;font:12px var(--f-mono);color:var(--faint);font-weight:400}
+.row .plus{display:inline-block;transition:transform .25s;margin-left:8px}
+.book.open .plus{transform:rotate(45deg)}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(126,224,166,.6)}100%{box-shadow:0 0 0 10px rgba(126,224,166,0)}}
-.booker{padding:24px;display:grid;gap:22px;background:radial-gradient(120% 120% at 100% 0%,#14241C 0%,var(--panel) 50%)}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.book.open .body{grid-template-rows:1fr}
+.body > div{overflow:hidden;min-width:0}
+.booker{padding:4px 28px 26px;display:grid;gap:22px}
 .step-label{font:12px var(--f-mono);color:var(--muted);margin-bottom:10px;letter-spacing:.03em}
 .step-label b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--faint);font-weight:500;font-size:11px;margin-right:8px;color:var(--fg);transition:all .2s}
-.step.done .step-label b{background:#7EE0A6;border-color:#7EE0A6;color:#000}
+.step.done .step-label b{background:var(--green);border-color:var(--green);color:#000}
 .step .tz{color:var(--faint)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{all:unset;box-sizing:border-box;cursor:pointer;font:14px var(--f-sans);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.02);transition:transform .15s,border-color .2s,background .2s}
@@ -148,99 +171,91 @@ pre{margin:0;height:280px;overflow:auto;padding:16px 18px;font:12.5px/1.7 var(--
 .chip:hover{border-color:var(--faint);transform:translateY(-1px)}
 .chip[aria-pressed="true"]{border-color:var(--accent);background:rgba(159,180,255,.14);box-shadow:0 0 18px rgba(159,180,255,.18)}
 .chip[aria-pressed="true"] small{color:var(--accent)}
-.days .chip{text-align:center;line-height:1.25;padding:8px 14px;border-radius:12px}
+.days .chip{text-align:center;line-height:1.25;border-radius:12px}
 .days .chip small{display:block;margin:2px 0 0}
 .confirm{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:20px}
 .meter{height:3px;background:var(--line);border-radius:3px;overflow:hidden}
-.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#7EE0A6);transition:width .35s ease}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--green));transition:width .35s ease}
 #bookSummary{color:var(--muted);font-size:15px}
 #bookSummary strong{color:var(--fg);font-weight:500}
-.book-btn{justify-self:start;display:inline-flex;gap:10px;align-items:center;font:500 15px var(--f-sans);color:#000;background:#7EE0A6;border-radius:999px;padding:12px 22px;transition:all .25s}
+.book-btn{justify-self:start;display:inline-flex;gap:10px;align-items:center;font:500 15px var(--f-sans);color:#000;background:var(--green);border-radius:999px;padding:12px 22px;transition:all .25s}
 .book-btn span{transition:transform .2s}
 .book-btn:hover{color:#000;box-shadow:0 0 28px rgba(126,224,166,.45)}
 .book-btn:hover span{transform:translateX(4px)}
 .book-btn[aria-disabled="true"]{background:var(--line);color:var(--faint);pointer-events:none}
 .book-btn.ready{animation:glow 2s ease-in-out infinite}
 @keyframes glow{50%{box-shadow:0 0 26px rgba(126,224,166,.5)}}
+@media (max-width:560px){.row,.booker{padding-left:20px;padding-right:20px}.contact-main{padding:24px 20px}.row .meta{display:none}}
 
-/* stack */
-.stack{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;font-size:15px}
-.stack h3{font:12px var(--f-mono);color:var(--muted);margin-bottom:10px}
-.stack ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
-
-/* contact */
-.contact p{color:var(--muted);max-width:44ch}
-.mail{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:18px;font:15px var(--f-mono)}
-.mail code{user-select:all;word-break:break-all}
-.mail button{all:unset;cursor:pointer;font:12px var(--f-mono);color:var(--faint);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
-.mail button:hover{color:var(--fg);border-color:var(--faint)}
-footer{margin-top:120px;font:12px var(--f-mono);color:var(--faint);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-
-@media (max-width:560px){
-  main{padding-block:14vh 48px}
-  .stack{grid-template-columns:1fr 1fr}
-  .row .meta{display:none}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:560px){.facts .sep{display:none}.facts{gap:6px 16px}}
+footer{margin-top:100px;font:12px var(--f-mono);color:var(--faint);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 
 <canvas id="sky" aria-hidden="true"></canvas>
 
-<main>
+<div class="topbar" id="topbar">
+  <a class="name" href="#top">Adrián Muñoz</a>
+  <nav aria-label="Secciones"><a href="#work">trabajos</a><a href="#about">qué hago</a><a href="#contact">contacto</a></nav>
+  <a class="btn btn-main" href="#contact">Hablemos</a>
+</div>
+
+<main id="top">
   <header>
     <div class="status"><i></i>disponible para proyectos freelance</div>
     <h1>Adrián Muñoz</h1>
-    <p class="lede">
-      <span class="sr-only">Diseño y desarrollo webs rápidas y limpias, y enseño el código que hay detrás de cada una.</span>
-      <span class="tw" aria-hidden="true"><span class="tw-ghost">Diseño y desarrollo webs rápidas y limpias, y enseño el código que hay detrás de cada una.</span><span><span id="ledeText">Diseño y desarrollo webs rápidas y limpias, y enseño el código que hay detrás de cada una.</span><span class="caret" id="ledeCaret" hidden></span></span></span>
-    </p>
-    <p class="role"><span class="sr-only">Desarrollador, analista de datos y diseñador</span><span aria-hidden="true"><span id="roleText">Desarrollador · Analista de datos · Diseñador</span><span class="caret" id="roleCaret" hidden></span></span></p>
-    <div class="rule"></div>
-    <div class="links"><a href="#work">trabajos</a><span>·</span><a href="#stack">herramientas</a><span>·</span><a href="#contact">contacto</a></div>
-    <p class="domain">barcelona</p>
+    <p class="role">desarrollador <i>·</i> analista de datos <i>·</i> diseñador</p>
+    <p class="hook"><span class="sr-only">Hago webs que venden, convierten, reservan citas y funcionan.</span><span aria-hidden="true">Hago webs que <span class="flip"><span class="flip-word" id="flip">venden.</span></span></span></p>
+    <div class="cta">
+      <a class="btn btn-main" href="#work">Ver mis trabajos <span>↓</span></a>
+      <a class="btn btn-ghost" href="#contact">Reservar una reunión <span>→</span></a>
+    </div>
+    <p class="facts"><span><b>03</b> webs en línea</span><span class="sep">·</span><span>Barcelona</span><span class="sep">·</span><span>respuesta en <b>24 horas</b></span></p>
+    <p class="scroll-hint" aria-hidden="true">desliza ↓</p>
   </header>
 
   <section id="work">
-    <p class="label"><span>trabajos destacados</span><span class="count">03</span></p>
+    <div class="sec-head">
+      <p class="kicker">01 <span>—</span> trabajos</p>
+      <h2>Webs reales y demos en vivo</h2>
+      <p>Ejemplos reales de lo que he hecho. Haz clic para abrirlos.</p>
+    </div>
 
-    <!-- Para añadir un proyecto: copia un bloque <a class="card">, cambia el enlace, la imagen (16:9, en assets/projects/), el texto y las etiquetas, y actualiza el número de arriba. -->
+    <!-- Para añadir un proyecto: copia un bloque <a class="card">, cambia el enlace y el texto, y actualiza el número "03 webs en línea" del inicio. -->
     <div class="grid">
 
       <a class="card" href="https://lahn.es" target="_blank" rel="noopener">
-        <div class="shot"><img src="assets/projects/lahn.jpg" alt="Página de inicio de lahn.es: web de autor de Pablo Muñoz Morcillo" width="1440" height="810" loading="lazy"></div>
         <div class="card-body">
-          <div class="card-top"><h3>lahn.es</h3><span class="pill">en línea</span><span class="kind">web de autor</span></div>
-          <p>Una web real que diseñé y desarrollé desde cero para un escritor de fantasía, publicada y en funcionamiento.</p>
-          <div class="card-foot">
-            <ul class="tags"><li>Diseño</li><li>Front-end</li><li>Netlify</li></ul>
-            <span class="visit">visitar <span>↗</span></span>
+          <div class="card-main">
+            <p class="kind">cliente real</p>
+            <h3>lahn.es</h3>
+            <p>Web para un escritor de fantasía.</p>
           </div>
+          <div class="card-side"><span class="pill">en línea</span><span class="visit">visitar <span>↗</span></span></div>
         </div>
       </a>
 
       <a class="card" href="https://adrian-dentista-prototipo.adrianmunozaguilera88.workers.dev/" target="_blank" rel="noopener">
-        <div class="shot"><img src="assets/projects/dentista.jpg" alt="Página de inicio del prototipo de clínica dental" width="1440" height="810" loading="lazy"></div>
         <div class="card-body">
-          <div class="card-top"><h3>Clínica dental</h3><span class="pill">en línea</span><span class="kind">prototipo</span></div>
-          <p>Web para una clínica dental con reserva de citas real a través de Calendly y un mapa de Barcelona. Adaptada de una plantilla de React de código abierto.</p>
-          <div class="card-foot">
-            <ul class="tags"><li>React</li><li>Calendly</li><li>Cloudflare</li></ul>
-            <span class="visit">demo <span>↗</span></span>
+          <div class="card-main">
+            <p class="kind">prototipo</p>
+            <h3>Clínica dental</h3>
+            <p>Con reserva de citas real.</p>
           </div>
+          <div class="card-side"><span class="pill">demo en vivo</span><span class="visit">probar <span>↗</span></span></div>
         </div>
       </a>
 
       <a class="card" href="https://adrian-estetica-prototipo.adrianmunozaguilera88.workers.dev/" target="_blank" rel="noopener">
-        <div class="shot"><img src="assets/projects/estetica.jpg" alt="Página de inicio del prototipo de centro de estética" width="1440" height="810" loading="lazy"></div>
         <div class="card-body">
-          <div class="card-top"><h3>Centro estético</h3><span class="pill">en línea</span><span class="kind">prototipo</span></div>
-          <p>Web para un centro de estética en Barcelona, con carta de tratamientos y precios, comparador de antes y después y reserva de citas por WhatsApp.</p>
-          <div class="card-foot">
-            <ul class="tags"><li>Diseño</li><li>HTML/CSS</li><li>Cloudflare</li></ul>
-            <span class="visit">demo <span>↗</span></span>
+          <div class="card-main">
+            <p class="kind">prototipo</p>
+            <h3>Centro estético</h3>
+            <p>Precios, antes y después y reservas por WhatsApp.</p>
           </div>
+          <div class="card-side"><span class="pill">demo en vivo</span><span class="visit">probar <span>↗</span></span></div>
         </div>
       </a>
 
@@ -248,121 +263,111 @@ footer{margin-top:120px;font:12px var(--f-mono);color:var(--faint);display:flex;
   </section>
 
   <section id="about">
-    <p class="label">sobre mí · toca para abrir</p>
+    <div class="sec-head">
+      <p class="kicker">02 <span>—</span> qué hago</p>
+      <h2>De la idea a la web</h2>
+      <p>Me encargo de todo el proceso, y del servidor cuando el proyecto lo pide.</p>
+    </div>
 
-    <article class="project open">
-      <button class="row" type="button" aria-expanded="true">
-        <h3>Habilidades</h3><span class="meta">front-end · back-end <span class="plus">+</span></span>
-        <p>Todo lo que necesita un front-end, desde la maquetación hasta el lanzamiento, y los conocimientos de back-end para encargarme del servidor cuando el proyecto lo pide.</p>
-      </button>
-      <div class="body"><div>
-        <div class="panel skills">
-          <div>
-            <h4>front-end <span>· base</span></h4>
-            <ul>
-              <li>HTML semántico y CSS moderno</li>
-              <li>JavaScript (ES6+)</li>
-              <li>Diseños adaptables, pensados primero para móvil</li>
-              <li>Accesibilidad y rendimiento</li>
-              <li>Diseño de interfaces en Figma</li>
-              <li>SEO básico y despliegue</li>
-            </ul>
-          </div>
-          <div>
-            <h4>back-end <span>· cuando hace falta</span></h4>
-            <ul>
-              <li>APIs: crearlas y conectarlas</li>
-              <li>Bases de datos y almacenamiento</li>
-              <li>Formularios, autenticación y cuentas de usuario</li>
-              <li>Servidores, hosting y dominios</li>
-            </ul>
-          </div>
-        </div>
-      </div></div>
-    </article>
+    <div class="skills">
+      <div class="skill">
+        <p class="skill-id"><span>01</span> / diseño</p>
+        <h3>Diseño UI/UX</h3>
+        <p>Interfaces claras que guían al usuario.</p>
+        <ul class="chipset"><li class="hot">Figma</li><li class="hot">UI/UX</li><li>Wireframes</li><li>Prototipado</li><li>Design systems</li><li>Tipografía y color</li></ul>
+      </div>
+      <div class="skill">
+        <p class="skill-id"><span>02</span> / desarrollo</p>
+        <h3>Front-end y back-end</h3>
+        <p>Código limpio, y servidor cuando hace falta.</p>
+        <ul class="chipset"><li>HTML5</li><li>CSS3</li><li class="hot">JavaScript ES6+</li><li class="hot">React</li><li>REST APIs</li><li>Bases de datos</li><li>Auth</li><li>Mobile-first</li></ul>
+      </div>
+      <div class="skill">
+        <p class="skill-id"><span>03</span> / despliegue</p>
+        <h3>Publicación</h3>
+        <p>Rápida, segura y fácil de encontrar.</p>
+        <ul class="chipset"><li>Git · GitHub</li><li class="hot">Cloudflare Workers</li><li>Netlify</li><li>Vercel</li><li>DNS y dominios</li><li class="hot">Core Web Vitals</li><li>SEO</li><li>WCAG</li></ul>
+      </div>
+      <div class="skill">
+        <p class="skill-id"><span>04</span> / datos e ia</p>
+        <h3>Datos e IA</h3>
+        <p>Del dato a la decisión.</p>
+        <ul class="chipset"><li class="hot">Python</li><li class="hot">Machine learning</li><li>Jupyter</li><li>Visualización de datos</li><li>Estadística</li><li>C</li></ul>
+      </div>
+    </div>
 
-    <article class="project">
-      <button class="row" type="button" aria-expanded="false">
-        <h3>Formación</h3><span class="meta">ia · datos <span class="plus">+</span></span>
-        <p>Estudio Inteligencia Artificial y Análisis de Datos en La Salle Campus Barcelona, para que las webs que hago estén preparadas para lo que viene.</p>
-      </button>
-      <div class="body"><div>
-        <div class="panel edu">
-          <div class="edu-main">
-            <p class="edu-kicker">estudiando ahora</p>
-            <h4>Inteligencia Artificial<br>y Análisis de Datos</h4>
-            <p class="edu-school">La Salle Campus Barcelona</p>
-            <p class="edu-pitch">Diseño y código por un lado, datos e IA por el otro. Estoy aprendiendo a crear webs que no solo se vean bien, sino que piensen, aprendan y midan lo que funciona.</p>
-          </div>
-          <div class="edu-side">
-            <div class="edu-grad"><span>graduación prevista</span><b>2028</b></div>
-            <ul class="edu-tags">
-              <li>Machine learning</li><li>Python</li><li>Visualización de datos</li><li>Estadística</li><li>Bases de datos</li>
-            </ul>
-          </div>
-        </div>
-      </div></div>
-    </article>
-
-    <article class="project book">
-      <button class="row" type="button" aria-expanded="false">
-        <h3>Reserva una reunión</h3><span class="meta">gratis · sin compromiso <span class="plus">+</span></span>
-        <p>¿Tienes una idea para una web? Elige el momento que te venga bien y lo hablamos. Te lleva 20 segundos.</p>
-      </button>
-      <div class="body"><div>
-        <div class="panel booker">
-          <div class="step">
-            <p class="step-label"><b>1</b> ¿qué necesitas?</p>
-            <div class="chips" data-group="type">
-              <button type="button" class="chip" data-val="Presentación rápida" data-len="15 min">👋 Presentación rápida <small>15 min</small></button>
-              <button type="button" class="chip" data-val="Charla sobre un proyecto" data-len="30 min">💡 Charla sobre un proyecto <small>30 min</small></button>
-              <button type="button" class="chip" data-val="Revisión de una web" data-len="30 min">🔍 Revisión de una web <small>30 min</small></button>
-            </div>
-          </div>
-          <div class="step">
-            <p class="step-label"><b>2</b> ¿cómo quedamos?</p>
-            <div class="chips" data-group="via">
-              <button type="button" class="chip" data-val="por Google Meet">🎥 Google Meet</button>
-              <button type="button" class="chip" data-val="por teléfono">📞 Llamada</button>
-              <button type="button" class="chip" data-val="tomando un café en Barcelona">☕ Un café en Barcelona</button>
-            </div>
-          </div>
-          <div class="step">
-            <p class="step-label"><b>3</b> elige un día</p>
-            <div class="chips days" data-group="day" id="dayChips"></div>
-          </div>
-          <div class="step">
-            <p class="step-label"><b>4</b> elige una hora <span class="tz">(hora de Barcelona)</span></p>
-            <div class="chips" data-group="time">
-              <button type="button" class="chip" data-val="10:00">10:00</button>
-              <button type="button" class="chip" data-val="12:00">12:00</button>
-              <button type="button" class="chip" data-val="16:00">16:00</button>
-              <button type="button" class="chip" data-val="18:00">18:00</button>
-            </div>
-          </div>
-          <div class="confirm">
-            <div class="meter" aria-hidden="true"><i id="bookMeter"></i></div>
-            <p id="bookSummary" aria-live="polite">Elige una opción en cada paso para preparar tu reunión.</p>
-            <a id="bookBtn" class="book-btn" aria-disabled="true" href="#">Solicitar esta reunión <span>→</span></a>
-          </div>
-        </div>
-      </div></div>
-    </article>
-  </section>
-
-  <section id="stack">
-    <p class="label">herramientas</p>
-    <div class="stack">
-      <div><h3>desarrollo</h3><ul><li>HTML y CSS</li><li>JavaScript</li><li>Diseño adaptable</li><li>Accesibilidad</li></ul></div>
-      <div><h3>diseño</h3><ul><li>Figma</li><li>Tipografía y color</li><li>Wireframes</li><li>Sistemas de interfaz</li></ul></div>
-      <div><h3>publicación</h3><ul><li>Git y GitHub</li><li>Netlify · Vercel</li><li>Rendimiento</li><li>SEO básico</li></ul></div>
+    <div class="edu">
+      <div>
+        <p class="edu-kicker">formación · estudiando ahora</p>
+        <h3>Inteligencia Artificial y Análisis de Datos</h3>
+        <p class="edu-school">La Salle Campus Barcelona</p>
+        <p class="edu-pitch">Webs que no solo se ven bien, sino que miden lo que funciona y están preparadas para lo que viene.</p>
+      </div>
+      <div class="edu-grad"><span>graduación prevista</span><b>2028</b>
+      </div>
     </div>
   </section>
 
-  <section id="contact" class="contact">
-    <p class="label">contacto</p>
-    <p>¿Necesitas una web para tu negocio o proyecto? Escríbeme unas líneas y te respondo en un máximo de dos días laborables.</p>
-    <div class="mail"><code id="mailAddr">adrianmunozaguilera88@gmail.com</code><button id="copyMail" type="button">copiar</button></div>
+  <section id="contact">
+    <div class="sec-head">
+      <p class="kicker">03 <span>—</span> contacto</p>
+      <h2>¿Tienes una idea para una web?</h2>
+      <p>Escríbeme unas líneas o reserva una reunión gratis y sin compromiso.</p>
+    </div>
+
+    <div class="contact-box">
+      <div class="contact-main">
+        <div>
+          <p>Te respondo en 24 horas.</p>
+          <div class="mail"><a id="mailAddr" href="mailto:adrianmunozaguilera88@gmail.com">adrianmunozaguilera88@gmail.com</a><button id="copyMail" type="button">copiar</button></div>
+        </div>
+        <a class="btn btn-main" href="mailto:adrianmunozaguilera88@gmail.com">Escríbeme <span>→</span></a>
+      </div>
+
+      <div class="book">
+        <button class="row" type="button" aria-expanded="false" aria-controls="booker">
+          <span class="dot"></span>O reserva una reunión en 20 segundos<span class="meta">gratis · sin compromiso</span><span class="plus">+</span>
+        </button>
+        <div class="body"><div>
+          <div class="booker" id="booker">
+            <div class="step">
+              <p class="step-label"><b>1</b> ¿qué necesitas?</p>
+              <div class="chips" data-group="type">
+                <button type="button" class="chip" data-val="Presentación rápida" data-len="15 min">👋 Presentación rápida <small>15 min</small></button>
+                <button type="button" class="chip" data-val="Charla sobre un proyecto" data-len="30 min">💡 Charla sobre un proyecto <small>30 min</small></button>
+                <button type="button" class="chip" data-val="Revisión de una web" data-len="30 min">🔍 Revisión de una web <small>30 min</small></button>
+              </div>
+            </div>
+            <div class="step">
+              <p class="step-label"><b>2</b> ¿cómo quedamos?</p>
+              <div class="chips" data-group="via">
+                <button type="button" class="chip" data-val="por Google Meet">🎥 Google Meet</button>
+                <button type="button" class="chip" data-val="por teléfono">📞 Llamada</button>
+                <button type="button" class="chip" data-val="tomando un café en Barcelona">☕ Un café en Barcelona</button>
+              </div>
+            </div>
+            <div class="step">
+              <p class="step-label"><b>3</b> elige un día</p>
+              <div class="chips days" data-group="day" id="dayChips"></div>
+            </div>
+            <div class="step">
+              <p class="step-label"><b>4</b> elige una hora <span class="tz">(hora de Barcelona)</span></p>
+              <div class="chips" data-group="time">
+                <button type="button" class="chip" data-val="10:00">10:00</button>
+                <button type="button" class="chip" data-val="12:00">12:00</button>
+                <button type="button" class="chip" data-val="16:00">16:00</button>
+                <button type="button" class="chip" data-val="18:00">18:00</button>
+              </div>
+            </div>
+            <div class="confirm">
+              <div class="meter" aria-hidden="true"><i id="bookMeter"></i></div>
+              <p id="bookSummary" aria-live="polite">Elige una opción en cada paso para preparar tu reunión.</p>
+              <a id="bookBtn" class="book-btn" aria-disabled="true" href="#">Solicitar esta reunión <span>→</span></a>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </div>
   </section>
 
   <footer><span>© 2026 adrián muñoz aguilera</span><span>hecho a mano · sin plantillas</span></footer>
@@ -399,55 +404,37 @@ footer{margin-top:120px;font:12px var(--f-mono);color:var(--faint);display:flex;
   still ? draw(0) : requestAnimationFrame(draw);
 })();
 
-// Typewriter: types the headline once, then rotates the role words forever.
-// Without JS, or with reduced motion on, the full text simply shows as written in the HTML.
+// Hook: "Hago webs que ___" — each word rises in letter by letter, holds, then floats away
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const words = ['Desarrollador', 'Analista de datos', 'Diseñador'];
-  const lede = document.getElementById('ledeText'), role = document.getElementById('roleText');
-  const ledeCaret = document.getElementById('ledeCaret'), roleCaret = document.getElementById('roleCaret');
+  const el = document.getElementById('flip');
+  const words = ['venden.', 'convierten.', 'reservan citas.', 'funcionan.'];
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const full = lede.textContent;
-  lede.textContent = ''; role.textContent = '';
-
-  async function type(el, caret, text, speed){
-    caret.classList.add('typing');
-    for (const ch of text){
-      el.textContent += ch;
-      await wait(speed * (.6 + Math.random() * .8) + (/[,.]/.test(ch) ? 280 : 0));
-    }
-    caret.classList.remove('typing');
-  }
-  async function erase(el, caret, speed){
-    caret.classList.add('typing');
-    while (el.textContent){ el.textContent = [...el.textContent].slice(0, -1).join(''); await wait(speed); }
-    caret.classList.remove('typing');
-  }
-
+  const show = w => { el.className = 'flip-word'; el.innerHTML = [...w].map((c, i) => `<i style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</i>`).join(''); el.offsetWidth; el.classList.add('in'); };
   (async () => {
-    ledeCaret.hidden = false;
-    await wait(600);
-    await type(lede, ledeCaret, full, 32);
-    await wait(800);
-    ledeCaret.hidden = true; roleCaret.hidden = false;
     for (let i = 0; ; i = (i + 1) % words.length){
-      await type(role, roleCaret, words[i], 75);
-      await wait(1800);
-      await erase(role, roleCaret, 40);
-      await wait(350);
+      show(words[i]); await wait(2600);
+      el.classList.add('out'); await wait(700);
     }
   })();
 })();
 
-// Accordion rows
-document.querySelectorAll('.project:not(.live)').forEach(p => {
-  const row = p.querySelector('.row');
-  row.addEventListener('click', () => { const o = p.classList.toggle('open'); row.setAttribute('aria-expanded', o); });
-  p.querySelectorAll('.tabs button').forEach(tab => tab.addEventListener('click', () => {
-    p.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b === tab));
-    p.querySelectorAll('[data-pane]').forEach(x => x.hidden = x.dataset.pane !== tab.dataset.v);
-  }));
-});
+// Top bar: shows after the hero and highlights the section you're in
+(() => {
+  const bar = document.getElementById('topbar'), hero = document.querySelector('header');
+  new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting), {threshold:.15}).observe(hero);
+  const links = [...bar.querySelectorAll('nav a')];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), {rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('section[id]').forEach(s => io.observe(s));
+})();
+
+// Booking accordion (the "Reservar una reunión" buttons open it too)
+(() => {
+  const book = document.querySelector('.book'), row = book.querySelector('.row');
+  const set = o => { book.classList.toggle('open', o); row.setAttribute('aria-expanded', o); };
+  row.addEventListener('click', () => set(!book.classList.contains('open')));
+  document.querySelectorAll('.btn-ghost[href="#contact"]').forEach(a => a.addEventListener('click', () => set(true)));
+})();
 
 // Booking picker: builds a meeting request and opens a pre-filled email
 (() => {
